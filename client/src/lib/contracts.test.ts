@@ -114,9 +114,9 @@ describe("site contracts", () => {
     for (const path of ROUTE_PATHS) {
       if (path !== ROUTES.home) expect(rewritten.has(path)).toBe(true);
     }
-    expect(
-      vercel.rewrites.every(r => r.destination === "/index.html")
-    ).toBe(true);
+    expect(vercel.rewrites.every(r => r.destination === "/index.html")).toBe(
+      true
+    );
 
     const sitemap = readFileSync(
       resolve(root, "client/public/sitemap.xml"),
