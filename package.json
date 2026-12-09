@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite --host",
-    "build": "vite build",
+    "build": "tsc --noEmit --incremental false && vite build",
     "preview": "vite preview --host",
     "lint": "tsc --noEmit --incremental false --pretty",
     "test": "vitest run",

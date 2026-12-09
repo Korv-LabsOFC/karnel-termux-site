@@ -128,20 +128,20 @@ To refresh it from that published CLI revision (this is the only catalog command
 that accesses the network):
 
 ```bash
-npm run catalog:refresh
+pnpm catalog:refresh
 ```
 
 To generate from a local CLI checkout before it is published:
 
 ```bash
-KARNEL_REPO_DIR=/path/to/karnel-termux npm run catalog:refresh
+KARNEL_REPO_DIR=/path/to/karnel-termux pnpm catalog:refresh
 ```
 
 Verify that the generated file has not drifted from a local CLI checkout without
 writing files:
 
 ```bash
-KARNEL_REPO_DIR=/path/to/karnel-termux npm run catalog:check
+KARNEL_REPO_DIR=/path/to/karnel-termux pnpm catalog:check
 ```
 
 After generating, run the full verification suite:
