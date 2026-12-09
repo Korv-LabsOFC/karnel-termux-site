@@ -103,4 +103,30 @@ describe("site contracts", () => {
     ).toThrow();
     expect(readFileSync(catalog, "utf8")).toBe(before);
   });
+
+  it("keeps Vercel rewrites and sitemap in sync with routes", () => {
+    const root = process.cwd();
+    const vercel = JSON.parse(
+      readFileSync(resolve(root, "vercel.json"), "utf8")
+    ) as { rewrites: { source: string; destination: string }[] };
+    const rewritten = new Set(vercel.rewrites.map(r => r.source));
+    // Every route except home must survive a direct hit / refresh on Vercel.
+    for (const path of ROUTE_PATHS) {
+      if (path !== ROUTES.home) expect(rewritten.has(path)).toBe(true);
+    }
+    expect(
+      vercel.rewrites.every(r => r.destination === "/index.html")
+    ).toBe(true);
+
+    const sitemap = readFileSync(
+      resolve(root, "client/public/sitemap.xml"),
+      "utf8"
+    );
+    for (const path of ROUTE_PATHS) {
+      if (path === ROUTES.notFound) continue;
+      expect(sitemap).toContain(
+        `https://karneltermux.vercel.app${path === ROUTES.home ? "/" : path}</loc>`
+      );
+    }
+  });
 });

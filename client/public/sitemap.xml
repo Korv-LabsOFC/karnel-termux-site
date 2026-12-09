@@ -32,4 +32,14 @@
   <url><loc>https://karneltermux.vercel.app/karnel/plugin</loc></url>
   <url><loc>https://karneltermux.vercel.app/karnel/security</loc></url>
   <url><loc>https://karneltermux.vercel.app/terms</loc></url>
+  <url><loc>https://karneltermux.vercel.app/karnel/ia</loc></url>
+  <url><loc>https://karneltermux.vercel.app/karnel/search</loc></url>
+  <url><loc>https://karneltermux.vercel.app/karnel/status</loc></url>
+  <url><loc>https://karneltermux.vercel.app/karnel/stats</loc></url>
+  <url><loc>https://karneltermux.vercel.app/karnel/update</loc></url>
+  <url><loc>https://karneltermux.vercel.app/karnel/upgrade</loc></url>
+  <url><loc>https://karneltermux.vercel.app/karnel/list</loc></url>
+  <url><loc>https://karneltermux.vercel.app/karnel/start</loc></url>
+  <url><loc>https://karneltermux.vercel.app/karnel/supabase-cmd</loc></url>
+  <url><loc>https://karneltermux.vercel.app/karnel/changelog</loc></url>
 </urlset>
