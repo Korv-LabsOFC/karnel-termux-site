@@ -2,7 +2,7 @@ import { Copy, Check } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { copyTextWithExecCommand } from "@/lib/clipboard";
+import { copyTextToClipboard } from "@/lib/clipboard";
 
 interface CodeBlockProps {
   code: string;
@@ -27,11 +27,7 @@ export default function CodeBlock({
   const handleCopy = async () => {
     if (timerRef.current) clearTimeout(timerRef.current);
     try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(code);
-      } else {
-        copyTextWithExecCommand(code);
-      }
+      await copyTextToClipboard(code);
       setCopied(true);
       toast.success("Copied to clipboard!");
       timerRef.current = setTimeout(() => setCopied(false), 2000);

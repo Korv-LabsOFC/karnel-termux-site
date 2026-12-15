@@ -15,3 +15,16 @@ export function copyTextWithExecCommand(text: string): void {
     document.body.removeChild(textarea);
   }
 }
+
+export async function copyTextToClipboard(text: string): Promise<void> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+  } catch {
+    // Continue with the fallback when the native clipboard API is unavailable.
+  }
+
+  copyTextWithExecCommand(text);
+}

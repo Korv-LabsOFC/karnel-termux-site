@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { copyTextWithExecCommand } from "./clipboard";
+import { copyTextToClipboard, copyTextWithExecCommand } from "./clipboard";
 
 const setupDocument = (execCommand: () => boolean) => {
   const textarea = {
@@ -18,7 +18,7 @@ const setupDocument = (execCommand: () => boolean) => {
   return { textarea, documentMock };
 };
 
-describe("copyTextWithExecCommand", () => {
+describe("clipboard helpers", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it("copies text and removes the temporary textarea on success", () => {
@@ -50,5 +50,36 @@ describe("copyTextWithExecCommand", () => {
       "Copy command failed"
     );
     expect(documentMock.body.removeChild).toHaveBeenCalledWith(textarea);
+  });
+
+  it("uses the native clipboard API when it succeeds", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+
+    await copyTextToClipboard("example text");
+
+    expect(writeText).toHaveBeenCalledWith("example text");
+  });
+
+  it("uses the fallback when the native clipboard API is unavailable", async () => {
+    const { documentMock } = setupDocument(() => true);
+    vi.stubGlobal("navigator", {});
+
+    await copyTextToClipboard("example text");
+
+    expect(documentMock.execCommand).toHaveBeenCalledWith("copy");
+  });
+
+  it("uses the fallback when the native clipboard API rejects the write", async () => {
+    const { documentMock } = setupDocument(() => true);
+    const writeText = vi
+      .fn()
+      .mockRejectedValue(new Error("Clipboard permission denied"));
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+
+    await copyTextToClipboard("example text");
+
+    expect(writeText).toHaveBeenCalledWith("example text");
+    expect(documentMock.execCommand).toHaveBeenCalledWith("copy");
   });
 });
