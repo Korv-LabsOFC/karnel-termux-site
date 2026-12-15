@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: karnel-termuxOFC/karnel-termux
-          ref: 1efa58bc090aca39b5704751f9326354196a45db # v4.18.8
+          ref: f4e47c5eab207cad1c8696cd6bbfd28ac2217835 # v4.18.8
           path: .ci/karnel-termux
           fetch-depth: 1
       - uses: pnpm/action-setup@v6
