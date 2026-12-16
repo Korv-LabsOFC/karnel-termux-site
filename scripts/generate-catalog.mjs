@@ -4,7 +4,7 @@ import { fileURLToPath } from "url";
 import { format } from "prettier";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const KARNEL_REF = "1efa58bc090aca39b5704751f9326354196a45db"; // v4.18.8 (keep in sync with the CLI checkout ref in .github/workflows/ci.yml)
+const KARNEL_REF = "f4e47c5eab207cad1c8696cd6bbfd28ac2217835"; // v4.18.8 (keep in sync with the CLI checkout ref in .github/workflows/ci.yml)
 const GITHUB_RAW = `https://raw.githubusercontent.com/Korv-LabsOFC/karnel-termux/${KARNEL_REF}`;
 const LOCAL_KARNEL_ROOT = process.env.KARNEL_REPO_DIR;
 const CHECK = process.argv.includes("--check");
