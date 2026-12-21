@@ -21,15 +21,17 @@ export default defineConfig({
     chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
-        manualChunks: {
-          router: ["wouter"],
-          radix: [
-            "@radix-ui/react-slot",
-            "@radix-ui/react-tabs",
-            "@radix-ui/react-tooltip",
-          ],
-          icons: ["lucide-react"],
-          qrcode: ["qrcode"],
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return;
+          if (id.includes("/wouter/")) return "router";
+          if (
+            id.includes("/@radix-ui/react-slot/") ||
+            id.includes("/@radix-ui/react-tabs/") ||
+            id.includes("/@radix-ui/react-tooltip/")
+          )
+            return "radix";
+          if (id.includes("/lucide-react/")) return "icons";
+          if (id.includes("/qrcode/")) return "qrcode";
         },
       },
     },
