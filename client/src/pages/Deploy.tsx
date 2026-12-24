@@ -1,20 +1,53 @@
 import CodeBlock from "@/components/CodeBlock";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { DEPLOY_TOOLS } from "@/data/catalog";
+import { ROUTES } from "@/lib/routes";
+import { useLocation } from "wouter";
 
 const tools = DEPLOY_TOOLS.map(tool => ({ ...tool, bin: tool.flag.slice(2) }));
 
 export default function Deploy() {
+  const [location] = useLocation();
+  const isSupabaseRoute = location === ROUTES.supabase;
+
   return (
     <section className="py-12 px-4">
       <div className="max-w-4xl mx-auto">
         <AnimatedSection>
-          <h1 className="text-4xl font-bold font-mono mb-4">Deploy CLIs</h1>
+          <h1 className="text-4xl font-bold font-mono mb-4">
+            {isSupabaseRoute ? "Supabase CLI" : "Deploy CLIs"}
+          </h1>
           <p className="text-lg text-muted-foreground mb-8">
-            Deploy to production directly from your phone. Vercel, Railway,
-            Netlify, and Supabase are pre-configured and ready.
+            {isSupabaseRoute
+              ? "Supabase project workflows and the Android/Termux compatibility limitation."
+              : "Install deployment CLIs directly from your phone. Vercel, Railway, Netlify, and Supabase are available in the catalog."}
           </p>
         </AnimatedSection>
+
+        {isSupabaseRoute && (
+          <AnimatedSection delay={150}>
+            <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-6 mb-12">
+              <h2 className="text-xl font-bold font-mono mb-3">
+                Android / Termux limitation
+              </h2>
+              <p className="text-muted-foreground">
+                The official Supabase CLI downloads a native binary that is not
+                supported on Android/Termux. It can terminate with
+                <code className="text-accent"> SIGSYS </code>. Do not rely on
+                <code className="text-accent">
+                  {" "}
+                  karnel install deploy --supabase{" "}
+                </code>
+                for a working on-device CLI.
+              </p>
+              <p className="text-muted-foreground mt-3">
+                Run Supabase CLI commands from a supported desktop or CI
+                environment instead. Android projects can still use Supabase
+                through their application SDK or HTTPS APIs.
+              </p>
+            </div>
+          </AnimatedSection>
+        )}
 
         <AnimatedSection delay={100}>
           <div className="card-hover bg-card border border-accent/50 rounded-lg p-6 mb-12">
@@ -40,7 +73,7 @@ export default function Deploy() {
         <AnimatedSection delay={250}>
           <div className="card-hover bg-card border border-border rounded-lg overflow-hidden mb-12">
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="w-full min-w-[42rem] text-sm">
                 <thead>
                   <tr className="border-b border-border bg-secondary/30">
                     <th className="text-left py-3 px-4 font-mono">CLI</th>
@@ -78,7 +111,7 @@ export default function Deploy() {
         </AnimatedSection>
 
         <AnimatedSection delay={300}>
-          <h2 className="text-2xl font-bold font-mono mb-6">Uso</h2>
+          <h2 className="text-2xl font-bold font-mono mb-6">Usage</h2>
         </AnimatedSection>
 
         <div className="space-y-6">

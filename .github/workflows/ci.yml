@@ -20,8 +20,8 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
         with:
-          repository: israelmarques1024-dotcom/karnel-termux
-          ref: c96aa5d6ec5c7723868520444c279a1da3b7b1bc
+          repository: karnel-termuxOFC/karnel-termux
+          ref: f4e47c5eab207cad1c8696cd6bbfd28ac2217835 # v4.18.8
           path: .ci/karnel-termux
           fetch-depth: 1
       - uses: pnpm/action-setup@v6

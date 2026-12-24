@@ -14,15 +14,18 @@ import {
 const backupCommands = [
   {
     cmd: "karnel backup",
-    desc: "Local backup of all configs + packages + tools",
+    desc: "Local archive of selected configs, package selections, and tool metadata",
   },
   {
     cmd: "karnel backup --cloud",
-     desc: "Backup + upload via the configured rclone remote",
+    desc: "Cloud upload via rclone (requires an explicit plaintext opt-in)",
   },
   { cmd: "karnel restore", desc: "Restore most recent backup" },
   { cmd: "karnel restore <file>", desc: "Restore a specific backup file" },
-   { cmd: "karnel restore --cloud", desc: "Restore via the configured rclone remote" },
+  {
+    cmd: "karnel restore --cloud",
+    desc: "Cloud restore via rclone (requires an explicit unauthenticated opt-in)",
+  },
   { cmd: "karnel show backup", desc: "Show backup help in terminal" },
 ];
 
@@ -36,8 +39,8 @@ export default function KarnelBackupPage() {
               <span className="text-accent">backup</span> / restore
             </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Salve e restaure todo o seu ambiente Termux com um comando.
-              Configurações, pacotes instalados, ferramentas Karnel e mais.
+              Archive selected Termux configuration and package metadata for a
+              later restore. This is not a full device snapshot.
             </p>
           </div>
         </AnimatedSection>
@@ -79,9 +82,9 @@ export default function KarnelBackupPage() {
             <h2 className="text-xl font-bold font-mono mb-4">Basic Usage</h2>
             <CodeBlock
               code={`karnel backup                    # Full local backup
-karnel backup --cloud           # Backup + upload via rclone
 karnel restore                  # Restore most recent
-karnel restore --cloud          # Restore via rclone`}
+KARNEL_ALLOW_PLAINTEXT_CLOUD_BACKUP=1 karnel backup --cloud
+KARNEL_ALLOW_UNAUTHENTICATED_CLOUD_RESTORE=1 karnel restore --cloud`}
               language="bash"
               title="terminal"
             />
@@ -98,7 +101,11 @@ karnel restore --cloud          # Restore via rclone`}
                   label: "Packages",
                   desc: "Full dpkg package list",
                 },
-                { icon: Wrench, label: "Tools", desc: "Karnel tools manifest" },
+                {
+                  icon: Wrench,
+                  label: "Tools",
+                  desc: "Karnel tool manifest, not installed tool files",
+                },
                 {
                   icon: Terminal,
                   label: "Shell",
@@ -109,7 +116,7 @@ karnel restore --cloud          # Restore via rclone`}
                   label: "Termux",
                   desc: "Fonts, colors, properties",
                 },
-                { icon: Key, label: "SSH", desc: "Keys and configs" },
+                { icon: Key, label: "SSH", desc: "Public keys and configs" },
                 {
                   icon: FolderClosed,
                   label: "Configs",
@@ -120,7 +127,11 @@ karnel restore --cloud          # Restore via rclone`}
                   label: "APT",
                   desc: "sources.list repositories",
                 },
-                { icon: Cloud, label: "Cloud", desc: "Upload via an rclone remote" },
+                {
+                  icon: Cloud,
+                  label: "Cloud",
+                  desc: "Upload via an rclone remote",
+                },
               ].map(item => {
                 const Icon = item.icon;
                 return (
@@ -149,16 +160,20 @@ karnel restore --cloud          # Restore via rclone`}
             </h2>
             <p className="text-muted-foreground mb-4">
               Backup uses <strong>rclone</strong> — an open-source tool that
-               connects to Google Drive, Dropbox, OneDrive and other providers.
-               Configure a remote named <code>karnel</code> before using cloud backup.
+              connects to Google Drive, Dropbox, OneDrive and other providers.
+              Configure a remote named <code>karnel</code> before using cloud
+              backup.
             </p>
             <CodeBlock
-              code={`karnel backup --cloud             # Primeira vez: instala rclone
-rclone config                     # Configura o remote "karnel"
-karnel backup --cloud             # Agora envia ao remote "karnel"`}
+              code={`rclone config                     # Configura o remote "karnel"
+KARNEL_ALLOW_PLAINTEXT_CLOUD_BACKUP=1 karnel backup --cloud`}
               language="bash"
               title="terminal"
             />
+            <p className="mt-4 text-sm text-yellow-500">
+              Cloud backups are plaintext and cloud restores skip archive
+              authentication. Use these opt-ins only with a trusted remote.
+            </p>
           </div>
         </AnimatedSection>
 
@@ -166,13 +181,15 @@ karnel backup --cloud             # Agora envia ao remote "karnel"`}
           <div className="card-hover bg-card border border-border rounded-lg p-6">
             <h2 className="text-xl font-bold font-mono mb-4">Restore</h2>
             <p className="text-muted-foreground mb-4">
-              Restore extracts the configs, restores the package list, and
-              automatically reinstalls all Karnel tools.
+              Restore applies archived configurations and package selections. It
+              does not restore a complete Termux installation or reinstall
+              Karnel tools; reinstall needed packages and tools separately.
             </p>
             <CodeBlock
               code={`karnel restore                  # Restaura o backup mais recente
 karnel restore ~/backup.tar.gz   # Restaura um arquivo específico
-karnel restore --cloud           # Baixa do remote "karnel" e restaura`}
+karnel restore --cloud           # Requires the cloud-restore opt-in
+KARNEL_ALLOW_UNAUTHENTICATED_CLOUD_RESTORE=1 karnel restore --cloud`}
               language="bash"
               title="terminal"
             />

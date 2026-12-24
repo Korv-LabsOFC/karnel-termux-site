@@ -1,5 +1,6 @@
 import { AnimatedSection } from "@/components/AnimatedSection";
 import CodeBlock from "@/components/CodeBlock";
+import { CATALOG_COUNTS } from "@/data/catalog";
 
 const termuxGroups = [
   {
@@ -20,7 +21,7 @@ const termuxGroups = [
   },
   {
     title: "Karnel and AI",
-    desc: "Framework version, CLI link, banner, shell integration and all 39 AI registry commands.",
+    desc: `Framework version, CLI link, banner, shell integration and all ${CATALOG_COUNTS.ai} AI registry commands.`,
   },
   {
     title: "Shell health",
@@ -550,19 +551,19 @@ karnel doctor code --fix /path/to/project`}
             <div className="flex flex-wrap gap-4 text-sm">
               <a
                 className="text-accent hover:underline"
-                href="https://github.com/israelmarques1024-dotcom/karnel-termux/blob/main/docs/doctor/README.md"
+                href="https://karneltermux.vercel.app/docs"
                 target="_blank"
                 rel="noreferrer"
               >
-                Doctor reference
+                Documentation
               </a>
               <a
                 className="text-accent hover:underline"
-                href="https://github.com/israelmarques1024-dotcom/karnel-termux/blob/main/docs/CHANGELOG.md"
+                href="https://github.com/Korv-LabsOFC/karnel-termux/releases"
                 target="_blank"
                 rel="noreferrer"
               >
-                Audit changelog
+                Release notes
               </a>
             </div>
           </div>

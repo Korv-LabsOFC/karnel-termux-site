@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/israelmarques1024-dotcom/karnel-termux/main/assets/images/karnel-logo.png" alt="Karnel Termux Logo" width="400">
+  <img src="https://raw.githubusercontent.com/Korv-LabsOFC/karnel-termux/main/assets/images/karnel-logo.png" alt="Karnel Termux Logo" width="400">
 </p>
 
 <p align="center">
@@ -10,11 +10,10 @@
   <a href="https://karneltermux.vercel.app">
     <img src="https://img.shields.io/badge/Site-karneltermux.vercel.app-0078D4?style=for-the-badge" alt="Site">
   </a>
-  <a href="https://github.com/israelmarques1024-dotcom/karnel-termux">
+  <a href="https://github.com/Korv-LabsOFC/karnel-termux">
     <img src="https://img.shields.io/badge/CLI%20Repo-karnel--termux-0078D4?style=for-the-badge" alt="CLI">
   </a>
-
-  <a href="https://github.com/israelmarques1024-dotcom/karnel-termux-site">
+  <a href="https://github.com/Korv-LabsOFC/karnel-termux-site">
     <img src="https://img.shields.io/badge/license-MIT-0078D4?style=for-the-badge" alt="License">
   </a>
 </p>
@@ -32,7 +31,7 @@ Created by **Israel Marques**.
 ## Features
 
 - **Documentation** for all CLI commands and modules, including Robin OSINT
-- **AI tools page** — Browse and install 39 agents, gateways, and developer utilities
+- **AI tools page** — Browse and install 46 agents, gateways, and developer utilities
 - **CLI-synchronized catalog** — Install flags and counts are generated from the Karnel CLI registries
 - **Interactive guides** — Doctor checks, PostgreSQL, voice commands, and more
 - **Responsive** — Works on mobile and desktop
@@ -40,33 +39,51 @@ Created by **Israel Marques**.
 
 ## Pages
 
-| Page           | Route             | Description                                                   |
-| -------------- | ----------------- | ------------------------------------------------------------- |
-| Home           | `/`               | Landing page with overview                                    |
-| AI Tools       | `/karnel/ai`      | 39 agents, gateways, and developer utilities                  |
-| Brain          | `/karnel/brain`   | Second brain memory system docs                               |
-| Code Editor    | `/karnel/editor`  | code-server (VS Code in browser)                              |
-| Deploy         | `/karnel/deploy`  | Deployment guides for Vercel, Railway, Netlify                |
-| Doctor         | `/karnel/doctor`  | Termux diagnostics and project code analysis                  |
-| Env            | `/karnel/env`     | Environment variable management                               |
-| Init           | `/karnel/init`    | Project templates                                             |
-| Karnel Auto    | `/karnel/auto`    | n8n automation                                                |
-| Karnel Backup  | `/karnel/backup`  | Backup and restore                                            |
-| Karnel Cleanup | `/karnel/cleanup` | Cache and temp cleanup                                        |
-| Karnel DB      | `/karnel/db`      | Database module (PostgreSQL, MariaDB, SQLite, MongoDB, Redis) |
-| Karnel Dev     | `/karnel/dev`     | 22 development tools                                          |
-| Karnel Docs    | `/karnel`         | Documentation system                                          |
-| Karnel Lang    | `/karnel/lang`    | Languages (Node.js, Python, Go, Rust, C/C++, PHP, Perl)       |
-| Karnel Npm     | `/karnel/npm`     | Global npm packages                                           |
-| Karnel OSINT   | `/karnel/osint`   | Robin v2.8, Tor, privacy model and lifecycle                  |
-| Karnel Shell   | `/karnel/shell`   | ZSH + Oh My Zsh                                               |
-| Karnel UI      | `/karnel/ui`      | Font, cursor, extra-keys, banner                              |
-| Linux          | `/karnel/linux`   | Linux-specific tools                                          |
-| PG             | `/karnel/pg`      | PostgreSQL manager                                            |
-| Show Docs      | `/karnel/show`    | Tool documentation viewer                                     |
-| Termux         | `/termux`         | Termux-specific tools                                         |
-| Termux API     | `/termux/api`     | Termux:API integration                                        |
-| Voice          | `/karnel/voice`   | Voice command agent                                           |
+| Page            | Route                  | Description                                                   |
+| --------------- | ---------------------- | ------------------------------------------------------------- |
+| Home            | `/`                    | Landing page with installation and feature overview           |
+| Termux          | `/termux`              | Termux-specific tools                                         |
+| Termux API      | `/termux/api`          | Termux:API integration                                        |
+| Karnel Docs     | `/karnel`              | CLI command and module documentation                          |
+| AI Tools        | `/karnel/ai`           | AI agents, gateways, and developer utilities                  |
+| Karnel OSINT    | `/karnel/osint`        | Robin, Tor, privacy model, and lifecycle                      |
+| Code Editor     | `/karnel/editor`       | code-server (VS Code in browser)                              |
+| Deploy          | `/karnel/deploy`       | Deployment guides for Vercel, Railway, and Netlify            |
+| Supabase        | `/karnel/supabase`     | Supabase CLI compatibility guidance for Android/Termux        |
+| Doctor          | `/karnel/doctor`       | Termux diagnostics and project code analysis                  |
+| Show Docs       | `/karnel/show`         | Tool documentation viewer                                     |
+| Linux           | `/karnel/linux`        | Linux-specific tools                                          |
+| Brain           | `/karnel/brain`        | Second brain memory system docs                               |
+| Voice           | `/karnel/voice`        | Voice command agent                                           |
+| PG              | `/karnel/pg`           | PostgreSQL manager                                            |
+| Init            | `/karnel/init`         | Project templates                                             |
+| Env             | `/karnel/env`          | Environment variable management                               |
+| Karnel Lang     | `/karnel/lang`         | Languages (Node.js, Python, Go, Rust, C/C++, PHP, Perl)       |
+| Karnel DB       | `/karnel/db`           | Database module (PostgreSQL, MariaDB, SQLite, MongoDB, Redis) |
+| Karnel Dev      | `/karnel/dev`          | Development tools                                             |
+| Karnel Npm      | `/karnel/npm`          | Global npm packages                                           |
+| Karnel Shell    | `/karnel/shell`        | ZSH + Oh My Zsh                                               |
+| Karnel UI       | `/karnel/ui`           | Font, cursor, extra-keys, and banner                          |
+| Karnel Auto     | `/karnel/auto`         | n8n automation                                                |
+| Karnel Games    | `/karnel/games`        | Terminal games                                                |
+| Karnel Network  | `/karnel/network`      | Network tools                                                 |
+| Karnel Utils    | `/karnel/utils`        | Utility scripts                                               |
+| Karnel Cleanup  | `/karnel/cleanup`      | Cache, log, and temporary-file cleanup                        |
+| Karnel Backup   | `/karnel/backup`       | Archive and restore scope, including limitations              |
+| Karnel Plugin   | `/karnel/plugin`       | Plugin manager (enable/disable/config) and development guide  |
+| Karnel Security | `/karnel/security`     | Security tools                                                |
+| IA (AI Manager) | `/karnel/ia`           | AI agent sessions, install tools, show launchers              |
+| Search          | `/karnel/search`       | Unified search across tools and Brain memories                |
+| Status          | `/karnel/status`       | System health dashboard (disk, RAM, services)                 |
+| Stats           | `/karnel/stats`        | System overview: versions, modules, disk, tool counts         |
+| Update          | `/karnel/update`       | Update modules or the framework                               |
+| Upgrade         | `/karnel/upgrade`      | Full framework upgrade with cleanup                           |
+| List            | `/karnel/list`         | List tools by category with install status                    |
+| Start           | `/karnel/start`        | Start services (code-server, Robin)                           |
+| Supabase CLI    | `/karnel/supabase-cmd` | Supabase CLI wrapper with Termux safety checks                |
+| Changelog       | `/karnel/changelog`    | Release history and version notes                             |
+| Terms           | `/terms`               | Terms of service                                              |
+| Not Found       | `/404`                 | Explicit not-found page                                       |
 
 ---
 
@@ -105,17 +122,19 @@ pnpm preview
 
 ### Synchronize The Catalog
 
-The catalog in `client/src/data/catalog.ts` is generated. Do not edit it by hand.
-To refresh it from the published CLI registry:
+The catalog in `client/src/data/catalog.ts` is generated from the pinned CLI
+revision declared in `scripts/generate-catalog.mjs`. Do not edit it by hand.
+To refresh it from that published CLI revision (this is the only catalog command
+that accesses the network):
 
 ```bash
-node scripts/generate-catalog.mjs
+pnpm catalog:refresh
 ```
 
 To generate from a local CLI checkout before it is published:
 
 ```bash
-KARNEL_REPO_DIR=/path/to/karnel-termux node scripts/generate-catalog.mjs
+KARNEL_REPO_DIR=/path/to/karnel-termux pnpm catalog:refresh
 ```
 
 Verify that the generated file has not drifted from a local CLI checkout without
@@ -184,8 +203,14 @@ MIT © Israel Marques
   <a href="https://karneltermux.vercel.app">
     <img src="https://img.shields.io/badge/Visit%20Site-0078D4?style=for-the-badge" alt="Site">
   </a>
-  <a href="https://github.com/israelmarques1024-dotcom/karnel-termux">
+  <a href="https://github.com/Korv-LabsOFC/karnel-termux">
     <img src="https://img.shields.io/badge/Karnel%20Termux-181717?style=for-the-badge&logo=github" alt="CLI">
   </a>
 
 </p>
+
+---
+
+## KORV Labs
+
+This project is part of the **KORV Labs** ecosystem — an independent technology lab building software, developer tools, and digital products.

@@ -146,7 +146,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </button>
 
           {/* Navigation */}
-          <div className="flex-1 space-y-1 overflow-y-auto pr-2">
+          <div className="min-h-0 flex-1 space-y-1 overflow-y-auto pr-2">
             {/* Core Items (always visible) */}
             {navItems.map(item => {
               const isActive = location === item.href;
@@ -185,25 +185,24 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 </Link>
               );
             })}
-
-            {/* Footer */}
-            <div className="pt-6 border-t border-sidebar-border/50 space-y-3">
-              <button
-                onClick={() => {
-                  scrollToSupport();
-                  setSidebarOpen(false);
-                }}
-                className="block w-full text-center px-4 py-2 bg-accent/20 text-accent rounded-lg font-mono text-sm font-medium hover:bg-accent/30 transition-colors"
-              >
-                Support Project
-              </button>
-              <p className="text-xs text-muted-foreground font-mono">
-                <span className="text-accent">v4.13.5</span> • Android + Termux
-              </p>
-              <p className="text-xs text-muted-foreground/60 mt-2">
-                Built for developers
-              </p>
-            </div>
+          </div>
+          {/* Keep the footer visible while the documentation list scrolls. */}
+          <div className="shrink-0 pt-6 border-t border-sidebar-border/50 space-y-3">
+            <button
+              onClick={() => {
+                scrollToSupport();
+                setSidebarOpen(false);
+              }}
+              className="block w-full text-center px-4 py-2 bg-accent/20 text-accent rounded-lg font-mono text-sm font-medium hover:bg-accent/30 transition-colors"
+            >
+              Support Project
+            </button>
+            <p className="text-xs text-muted-foreground font-mono">
+              <span className="text-accent">v4.18.8</span> • Android + Termux
+            </p>
+            <p className="text-xs text-muted-foreground/60 mt-2">
+              Built for developers
+            </p>
           </div>
         </div>
       </nav>
@@ -235,7 +234,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 onClick={() => setSearchOpen(true)}
                 type="button"
                 aria-label="Search tools"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-accent dark:hover:bg-accent/50 size-9"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-accent dark:hover:bg-accent/50 size-11"
               >
                 <Search size={20} className="text-foreground" />
               </button>
@@ -248,7 +247,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 }
                 aria-expanded={sidebarOpen}
                 aria-controls="mobile-navigation"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-accent dark:hover:bg-accent/50 size-9"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-accent dark:hover:bg-accent/50 size-11"
               >
                 {sidebarOpen ? (
                   <X size={20} className="text-foreground" />
@@ -264,25 +263,25 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <main
           ref={mainRef}
           id="main-content"
+          tabIndex={-1}
           className="flex-1 overflow-auto min-h-0"
         >
-          <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
-            {children}
-          </div>
+          <div className="max-w-6xl mx-auto w-full py-8">{children}</div>
         </main>
 
         {/* Footer */}
         <footer className="bg-card border-t border-border p-6 text-center text-sm text-muted-foreground">
           <p>
-            Karnel Termux — Built by{" "}
+            Karnel Termux — A{" "}
             <a
-              href="https://github.com/israelmarques1024-dotcom"
+              href="https://github.com/Korv-LabsOFC/Korv-LabsOFC"
               target="_blank"
               rel="noopener noreferrer"
               className="text-accent hover:underline font-semibold"
             >
-              israel marques
-            </a>
+              KORV Labs
+            </a>{" "}
+            project
           </p>
           <p className="mt-2 text-xs">
             <a
@@ -303,7 +302,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </a>
             {" · "}
             <a
-              href="https://github.com/israelmarques1024-dotcom/karnel-termux"
+              href="https://github.com/Korv-LabsOFC/karnel-termux"
               target="_blank"
               rel="noopener noreferrer"
               className="text-accent hover:underline"
@@ -313,7 +312,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             {" · "}
 
             <a
-              href="https://github.com/israelmarques1024-dotcom/karnel-termux/blob/main/LICENSE"
+              href="https://github.com/Korv-LabsOFC/karnel-termux/blob/main/LICENSE"
               target="_blank"
               rel="noopener noreferrer"
               className="text-accent hover:underline"

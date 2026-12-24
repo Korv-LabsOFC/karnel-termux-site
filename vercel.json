@@ -5,5 +5,71 @@
   "framework": "vite",
   "installCommand": "pnpm install --frozen-lockfile",
   "alias": ["karneltermux.vercel.app"],
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/termux", "destination": "/index.html" },
+    { "source": "/termux/api", "destination": "/index.html" },
+    { "source": "/terms", "destination": "/index.html" },
+    { "source": "/404", "destination": "/index.html" },
+    { "source": "/karnel", "destination": "/index.html" },
+    { "source": "/karnel/ai", "destination": "/index.html" },
+    { "source": "/karnel/osint", "destination": "/index.html" },
+    { "source": "/karnel/editor", "destination": "/index.html" },
+    { "source": "/karnel/deploy", "destination": "/index.html" },
+    { "source": "/karnel/supabase", "destination": "/index.html" },
+    { "source": "/karnel/doctor", "destination": "/index.html" },
+    { "source": "/karnel/show", "destination": "/index.html" },
+    { "source": "/karnel/linux", "destination": "/index.html" },
+    { "source": "/karnel/brain", "destination": "/index.html" },
+    { "source": "/karnel/voice", "destination": "/index.html" },
+    { "source": "/karnel/pg", "destination": "/index.html" },
+    { "source": "/karnel/init", "destination": "/index.html" },
+    { "source": "/karnel/env", "destination": "/index.html" },
+    { "source": "/karnel/lang", "destination": "/index.html" },
+    { "source": "/karnel/db", "destination": "/index.html" },
+    { "source": "/karnel/dev", "destination": "/index.html" },
+    { "source": "/karnel/npm", "destination": "/index.html" },
+    { "source": "/karnel/shell", "destination": "/index.html" },
+    { "source": "/karnel/ui", "destination": "/index.html" },
+    { "source": "/karnel/auto", "destination": "/index.html" },
+    { "source": "/karnel/games", "destination": "/index.html" },
+    { "source": "/karnel/network", "destination": "/index.html" },
+    { "source": "/karnel/utils", "destination": "/index.html" },
+    { "source": "/karnel/cleanup", "destination": "/index.html" },
+    { "source": "/karnel/backup", "destination": "/index.html" },
+    { "source": "/karnel/plugin", "destination": "/index.html" },
+    { "source": "/karnel/security", "destination": "/index.html" },
+    { "source": "/karnel/ia", "destination": "/index.html" },
+    { "source": "/karnel/search", "destination": "/index.html" },
+    { "source": "/karnel/status", "destination": "/index.html" },
+    { "source": "/karnel/stats", "destination": "/index.html" },
+    { "source": "/karnel/update", "destination": "/index.html" },
+    { "source": "/karnel/upgrade", "destination": "/index.html" },
+    { "source": "/karnel/list", "destination": "/index.html" },
+    { "source": "/karnel/start", "destination": "/index.html" },
+    { "source": "/karnel/supabase-cmd", "destination": "/index.html" },
+    { "source": "/karnel/changelog", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ]
 }

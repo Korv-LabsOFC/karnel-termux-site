@@ -43,10 +43,10 @@ describe("site contracts", () => {
 
   it("matches the released Karnel registries", () => {
     expect(CATALOG_COUNTS).toEqual({
-      ai: 39,
+      ai: 46,
       dev: 22,
       network: 2,
-      utils: 11,
+      utils: 13,
       osint: 1,
       lang: 8,
       db: 5,
@@ -102,5 +102,48 @@ describe("site contracts", () => {
       })
     ).toThrow();
     expect(readFileSync(catalog, "utf8")).toBe(before);
+  });
+
+  it("checks the pinned registries over HTTP without a local CLI checkout", () => {
+    const root = process.cwd();
+    const script = resolve(root, "scripts/generate-catalog.mjs");
+    const catalog = resolve(root, "client/src/data/catalog.ts");
+    const before = readFileSync(catalog, "utf8");
+    const env = { ...process.env };
+    delete env.KARNEL_REPO_DIR;
+    env.KARNEL_ALLOW_NETWORK_CATALOG_CHECK = "1";
+
+    execFileSync(process.execPath, [script, "--check"], {
+      env,
+      stdio: "pipe",
+      timeout: 30_000,
+    });
+    expect(readFileSync(catalog, "utf8")).toBe(before);
+  }, 35_000);
+
+  it("keeps Vercel rewrites and sitemap in sync with routes", () => {
+    const root = process.cwd();
+    const vercel = JSON.parse(
+      readFileSync(resolve(root, "vercel.json"), "utf8")
+    ) as { rewrites: { source: string; destination: string }[] };
+    const rewritten = new Set(vercel.rewrites.map(r => r.source));
+    // Every route except home must survive a direct hit / refresh on Vercel.
+    for (const path of ROUTE_PATHS) {
+      if (path !== ROUTES.home) expect(rewritten.has(path)).toBe(true);
+    }
+    expect(vercel.rewrites.every(r => r.destination === "/index.html")).toBe(
+      true
+    );
+
+    const sitemap = readFileSync(
+      resolve(root, "client/public/sitemap.xml"),
+      "utf8"
+    );
+    for (const path of ROUTE_PATHS) {
+      if (path === ROUTES.notFound) continue;
+      expect(sitemap).toContain(
+        `https://karneltermux.vercel.app${path === ROUTES.home ? "/" : path}</loc>`
+      );
+    }
   });
 });

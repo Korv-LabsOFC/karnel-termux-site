@@ -4,18 +4,22 @@ import { fileURLToPath } from "url";
 import { format } from "prettier";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const GITHUB_RAW =
-  "https://raw.githubusercontent.com/israelmarques1024-dotcom/karnel-termux/main";
+const KARNEL_REF = "f4e47c5eab207cad1c8696cd6bbfd28ac2217835"; // v4.18.8 (keep in sync with the CLI checkout ref in .github/workflows/ci.yml)
+const GITHUB_RAW = `https://raw.githubusercontent.com/Korv-LabsOFC/karnel-termux/${KARNEL_REF}`;
 const LOCAL_KARNEL_ROOT = process.env.KARNEL_REPO_DIR;
 const CHECK = process.argv.includes("--check");
+const ALLOW_NETWORK_CHECK =
+  process.env.KARNEL_ALLOW_NETWORK_CATALOG_CHECK === "1";
 
 async function fetchText(url) {
   if (LOCAL_KARNEL_ROOT && url.startsWith(`${GITHUB_RAW}/`)) {
     const relative = url.slice(`${GITHUB_RAW}/`.length);
     return readFileSync(join(LOCAL_KARNEL_ROOT, relative), "utf8");
   }
-  if (CHECK) {
-    throw new Error("Catalog check requires KARNEL_REPO_DIR; refusing network access.");
+  if (CHECK && !ALLOW_NETWORK_CHECK) {
+    throw new Error(
+      "Catalog check requires KARNEL_REPO_DIR; refusing network access."
+    );
   }
   const res = await fetch(url);
   if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
@@ -42,6 +46,7 @@ function parseArray(text, varName) {
 }
 
 function toDisplayName(name) {
+  if (name.toLowerCase() === "supabase") return "Supabase CLI";
   return name
     .replace(/-/g, " ")
     .replace(/\b\w/g, c => c.toUpperCase())
@@ -78,7 +83,54 @@ function parseAIRegistry(text) {
 
 function lookupDescriptions(category) {
   const descs = {
-    ai: {},
+    ai: {
+      "10router": "Multi-agent orchestrator for parallel AI tasks",
+      "qwen-code": "Alibaba coding assistant with multilingual support",
+      "gemini-cli": "Google Gemini AI assistant",
+      "claude-code": "Anthropic Claude coding agent",
+      "mistral-vibe": "Mistral AI coding assistant",
+      "openclaude": "Self-hosted Claude-compatible agent",
+      "openclaw": "Lightweight Claude-compatible CLI",
+      "ollama": "Run open-source LLMs locally",
+      "codex": "OpenAI Codex coding agent",
+      "opencode": "Terminal-native AI coding assistant",
+      "mimocode": "Xiaomi MiMo coding agent",
+      "engram": "Persistent memory for AI sessions",
+      "codegraph": "AI code analysis and graph visualization",
+      "pi": "Minimalist AI coding agent",
+      "antigravity-cli": "Agentic coding assistant",
+      "minimax-cli": "Minimax AI coding agent",
+      "gentle-ai": "AI pair programmer with guardrails",
+      "gga": "Google Gemini agent for coding",
+      "hermes-agent": "NousResearch Hermes agent",
+      "kimi-code": "Moonshot Kimi coding assistant",
+      "command-code": "Command-line AI coding agent",
+      "codebuff": "AI pair programmer",
+      "freebuff": "Free AI coding assistant",
+      "kilocode-cli": "Hosted coding-agent CLI",
+      "kiro": "AI-powered IDE agent",
+      "crush": "Anthropic Crush coding agent",
+      "cline": "VS Code AI extension CLI",
+      "odysseus": "Autonomous AI coding agent",
+      "kimchi-code": "Korean-focused AI coding assistant",
+      "omni-route": "Multi-model AI routing proxy",
+      "ctx7": "Documentation context provider for AI agents",
+      "openspec": "AI-powered specification-driven development",
+      "supercode-cli": "AI coding assistant with multi-model support",
+      "puter": "Cloud desktop and AI agent platform",
+      "keelcode": "Hosted coding-agent CLI",
+      "copilot-termux": "GitHub Copilot for Termux",
+      "qoder": "AI coding agent with codebase understanding",
+      "ampcode": "Sourcegraph Amp AI coding agent",
+      "cursor-cli": "Cursor AI editor CLI agent",
+      "oh-my-pi": "AI agent framework for Raspberry Pi",
+      "goose": "AI agent that executes code and commands",
+      "droid": "Factory Droid autonomous coding agent",
+      "cactus": "AI coding agent with codebase awareness",
+      "cactus-needle": "Cactus agent remote execution layer",
+      "walkie": "Voice-controlled AI coding agent",
+      "hugging-face": "Hugging Face model hub CLI",
+    },
     dev: {
       gh: "Manage GitHub from the terminal",
       wget: "Network downloader",
@@ -163,6 +215,8 @@ function lookupDescriptions(category) {
       railway: "Full-stack with databases",
       netlify: "Static sites & edge functions",
       vercel: "Frontend deployment platform",
+      supabase:
+        "Supabase CLI for project workflows; its native binary is not supported on Android/Termux.",
     },
     network: {
       dark: "Tor crawler and scraper for OSINT research",
@@ -180,6 +234,39 @@ function lookupDescriptions(category) {
       applaunch: "Launch installed applications",
       splash: "Customize the startup splash",
       qrcode: "Generate QR codes from URLs and text",
+      superfile: "Terminal file manager",
+    },
+    security: {
+      nmap: "Network discovery and port scanner",
+      hydra: "Brute-force login cracker",
+      nikto: "Web server vulnerability scanner",
+      sqlmap: "SQL injection automation tool",
+      gobuster: "Directory and DNS brute-force scanner",
+      dirb: "Web content scanner",
+      wpscan: "WordPress security scanner",
+      john: "Password hash cracker",
+      "aircrack-ng": "WiFi network auditing toolkit",
+      metasploit: "Penetration testing framework",
+      burpsuite: "Web application security testing",
+      zap: "OWASP web application security scanner",
+      enum4linux: "SMB/NetBIOS enumeration tool",
+      smbclient: "SMB file sharing client",
+      ffuf: "Fast web fuzzer",
+      whatweb: "Web technology fingerprinter",
+      wafw00f: "WAF detection tool",
+      dnsrecon: "DNS enumeration and reconnaissance",
+      theharvester: "Email and subdomain harvester",
+      subfinder: "Subdomain discovery tool",
+      amass: "Attack surface mapping tool",
+      masscan: "Fast port scanner",
+      netcat: "Network Swiss army knife",
+      tcpdump: "Network packet analyzer",
+      whois: "Domain ownership lookup",
+      hashcat: "Advanced password recovery",
+      binwalk: "Firmware analysis tool",
+      foremost: "File recovery tool",
+      steghide: "Steganography tool",
+      exiftool: "Metadata reader and editor",
     },
     osint: {
       robin:
@@ -209,7 +296,10 @@ function generateCategory(name, items, descs) {
       flag = toFlag(toolName);
       bin = toolName;
     }
-    const desc = descs[bin] || descs[flag.replace("--", "")] || "";
+    const desc =
+      descs[bin] ||
+      descs[flag.replace("--", "")] ||
+      `${displayName} managed through the Karnel ${name.replace(/Tools$/, "").toLowerCase()} module.`;
     return `  { name: ${JSON.stringify(displayName)}, flag: ${JSON.stringify(flag)}, desc: ${JSON.stringify(desc)} },`;
   });
   return `export const ${name} = [\n${entries.join("\n")}\n] as const;\n`;
@@ -296,7 +386,7 @@ export const CATALOG_COUNTS = {
   }
   writeFileSync(outPath, output, "utf-8");
   console.log(
-    `Generated ${outPath} (${aiTools.length} AI, ${devTools.length} Dev, ${langTools.length} Lang, ${dbTools.length} DB, ${editorTools.length} Editor, ${npmTools.length} NPM, ${shellTools.length} Shell, ${uiTools.length} UI, ${autoTools.length} Auto, ${deployTools.length} Deploy, ${networkTools.length} Network, ${utilsTools.length} Utils, ${osintTools.length} OSINT, ${gamesTools.length} Games)`
+    `Generated ${outPath} (${aiTools.length} AI, ${devTools.length} Dev, ${langTools.length} Lang, ${dbTools.length} DB, ${editorTools.length} Editor, ${npmTools.length} NPM, ${shellTools.length} Shell, ${uiTools.length} UI, ${autoTools.length} Auto, ${deployTools.length} Deploy, ${networkTools.length} Network, ${utilsTools.length} Utils, ${osintTools.length} OSINT, ${gamesTools.length} Games, ${securityTools.length} Security)`
   );
 }
 

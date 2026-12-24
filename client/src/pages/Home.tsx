@@ -67,8 +67,11 @@ const stats = [
 
 const installOptions = [
   {
-    name: "curl",
-    code: `bash -c "$(curl -fsSL https://raw.githubusercontent.com/israelmarques1024-dotcom/karnel-termux/main/install.sh)"`,
+    name: "verified release",
+    code: `curl -fLO https://github.com/Korv-LabsOFC/karnel-termux/releases/download/v4.18.8/karnel-termux-install.sh
+curl -fLO https://github.com/Korv-LabsOFC/karnel-termux/releases/download/v4.18.8/karnel-termux-install.sh.sha256
+sha256sum -c karnel-termux-install.sh.sha256
+bash karnel-termux-install.sh --ref v4.18.8 --commit f4e47c5eab207cad1c8696cd6bbfd28ac2217835`,
   },
   { name: "npm", code: "npm install -g karnel-termux" },
   { name: "pnpm", code: "pnpm add -g karnel-termux" },
@@ -103,7 +106,7 @@ const features = [
     href: ROUTES.editor,
     icon: <Terminal size={22} />,
     title: "VS Code Editor",
-    desc: "code-server (VS Code in browser) for 20+ languages. Copilot included.",
+    desc: "code-server provides VS Code in the browser for Termux.",
   },
   {
     href: ROUTES.linux,
@@ -115,7 +118,7 @@ const features = [
     href: ROUTES.brain,
     icon: <Brain size={22} />,
     title: "Second Brain",
-    desc: "Integrated memory with AI search and idea graph.",
+    desc: "Local memory with keyword/tag search, AI questions, and an idea graph.",
   },
   {
     href: ROUTES.deploy,
@@ -133,7 +136,7 @@ const features = [
     href: ROUTES.show,
     icon: <Eye size={22} />,
     title: "karnel show",
-    desc: "View any tool documentation without leaving terminal.",
+    desc: "View tool documentation that ships with a README without leaving terminal.",
   },
   {
     href: ROUTES.voice,
@@ -151,7 +154,7 @@ const features = [
     href: ROUTES.init,
     icon: <Puzzle size={22} />,
     title: "karnel init",
-    desc: "Create Next.js, Express and other projects in seconds.",
+    desc: "Configure and detect existing Next.js, Express and other projects.",
   },
   {
     href: ROUTES.env,
@@ -162,7 +165,7 @@ const features = [
   {
     href: ROUTES.security,
     icon: <Shield size={22} />,
-    title: "Security (30 tools)",
+    title: `Security (${CATALOG_COUNTS.security} tools)`,
     desc: "Nmap, Hydra, SQLMap, Metasploit, Burp, Zap and more.",
   },
   {
@@ -254,6 +257,12 @@ function AnimatedStat({
   useEffect(() => {
     if (!inView || startedRef.current) return;
     startedRef.current = true;
+
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mediaQuery.matches) {
+      setCount(value);
+      return;
+    }
 
     const duration = 2000;
     const start = performance.now();
@@ -399,16 +408,22 @@ export default function Home() {
               Install In <span className="text-gradient">One Line</span>
             </h2>
             <p className="text-muted-foreground">
-              No dependencies. No bloat. Pure development power.
+              Requires Termux. The npm and pnpm options also require Node.js.
             </p>
           </AnimatedSection>
 
           <AnimatedSection delay={100}>
-            <div className="flex justify-center gap-1 mb-6">
+            <div
+              className="flex justify-center gap-1 mb-6"
+              role="group"
+              aria-label="Installation method"
+            >
               {installOptions.map((opt, i) => (
                 <button
                   key={opt.name}
                   onClick={() => setInstallTab(i)}
+                  type="button"
+                  aria-pressed={installTab === i}
                   className={`px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
                     installTab === i
                       ? "bg-accent text-accent-foreground"
@@ -420,7 +435,12 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="animate-fade-in" key={installTab}>
+            <div
+              className="animate-fade-in"
+              role="region"
+              aria-label={`${installOptions[installTab].name} installation command`}
+              key={installTab}
+            >
               <CodeBlock
                 code={installOptions[installTab].code}
                 language="bash"
@@ -431,7 +451,8 @@ export default function Home() {
 
           <AnimatedSection delay={200}>
             <p className="text-center text-muted-foreground text-sm mt-6">
-              Works on any Termux Android. Takes less than 2 minutes.
+              Install Termux first, then choose the method available in your
+              environment.
             </p>
           </AnimatedSection>
         </div>
@@ -532,7 +553,7 @@ export default function Home() {
           <AnimatedSection delay={500}>
             <div className="text-center mt-12">
               <a
-                href="https://github.com/israelmarques1024-dotcom/karnel-termux"
+                href="https://github.com/Korv-LabsOFC/karnel-termux"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="star-btn inline-flex items-center gap-2 sm:gap-3 px-5 sm:px-8 py-3 sm:py-4 rounded-xl font-bold text-sm sm:text-base"
@@ -622,7 +643,7 @@ export default function Home() {
                 />
               </Link>
               <a
-                href="https://github.com/israelmarques1024-dotcom/karnel-termux"
+                href="https://github.com/Korv-LabsOFC/karnel-termux"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 rounded-xl border border-border bg-card/50 px-7 py-3.5 text-sm font-semibold text-foreground transition-all duration-300 hover:border-accent/30 hover:bg-accent/5 hover:scale-105 active:scale-95"

@@ -2,6 +2,7 @@ import CodeBlock from "@/components/CodeBlock";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { CATALOG_COUNTS } from "@/data/catalog";
 import { ROUTES } from "@/lib/routes";
+import { Link } from "wouter";
 
 const modules = [
   {
@@ -56,7 +57,7 @@ const modules = [
   },
   {
     name: "ZSH Shell",
-    desc: "ZSH + Oh My Zsh + 10 plugins",
+    desc: `ZSH + Oh My Zsh + ${CATALOG_COUNTS.shell} plugins`,
     cmd: "karnel install shell",
   },
   {
@@ -76,58 +77,88 @@ const modules = [
   },
   {
     name: "Deploy CLIs",
-    desc: "Vercel, Railway, Netlify",
+    desc: "Vercel, Railway, Netlify, Supabase",
     cmd: "karnel install deploy",
+  },
+  {
+    name: "Security Tools",
+    desc: "Nmap, Hydra, Metasploit, SQLMap, Gobuster, and more",
+    cmd: "karnel install security",
+  },
+  {
+    name: "Plugin Manager",
+    desc: "Enable/disable plugins, per-plugin config, approved and unsafe GitHub plugins",
+    cmd: "karnel plugin search",
+  },
+  {
+    name: "Supabase CLI",
+    desc: "Types, migrations, functions, secrets, and remote project commands",
+    cmd: "karnel supabase",
   },
 ];
 
 const commands = [
   { cmd: "karnel --version", desc: "Show current version" },
+  {
+    cmd: "karnel --auto <command>",
+    desc: "Run supported confirmations and selections without prompts",
+  },
+  {
+    cmd: "karnel backup",
+    desc: "Archive selected Termux configuration and package metadata",
+  },
   { cmd: "karnel brain", desc: "Second brain — save and search memories" },
-  { cmd: "karnel env", desc: "Manage environment variables" },
-  { cmd: "karnel ia", desc: "Manage AI agents, sessions and routes" },
-  { cmd: "karnel install", desc: "Install modules and packages" },
-  { cmd: "karnel show", desc: "Show documentation for any tool" },
+  { cmd: "karnel cleanup", desc: "Clean caches, logs, and temporary files" },
+  {
+    cmd: "karnel deploy",
+    desc: "Deploy projects to Vercel, Railway, Netlify, or Supabase",
+  },
   {
     cmd: "karnel doctor",
-    desc: "Diagnose Termux & Karnel environment (30+ checks)",
+    desc: "Diagnose the Termux environment and project code",
   },
-  { cmd: "karnel start", desc: "Start services (editor, etc.)" },
-  {
-    cmd: "karnel update karnel",
-    desc: "Update framework via the official curl installer first",
-  },
-  { cmd: "karnel uninstall", desc: "Remove installed modules" },
-  { cmd: "karnel reinstall", desc: "Uninstall + install modules" },
+  { cmd: "karnel env", desc: "Manage environment variables" },
+  { cmd: "karnel help", desc: "Show the CLI help screen" },
+  { cmd: "karnel ia", desc: "Manage AI agents, sessions and routes" },
+  { cmd: "karnel install", desc: "Install modules and packages" },
+  { cmd: "karnel init", desc: "Initialize projects with templates" },
+  { cmd: "karnel list", desc: "List available tools in modules" },
+  { cmd: "karnel open", desc: "Open or print a documentation URL" },
+  { cmd: "karnel search <query>", desc: "Search tools and Brain memories" },
+  { cmd: "karnel start", desc: "Start services (editor, Robin)" },
+  { cmd: "karnel status", desc: "System health dashboard" },
+  { cmd: "karnel pg", desc: "PostgreSQL database manager" },
+  { cmd: "karnel plugin", desc: "Manage plugins" },
+  { cmd: "karnel reinstall", desc: "Uninstall and reinstall modules" },
+  { cmd: "karnel restore", desc: "Restore Termux from a backup" },
+  { cmd: "karnel restore --cloud", desc: "Restore via rclone" },
   {
     cmd: "karnel robin",
     desc: "Manage Robin OSINT, Tor, configuration, and local UI",
   },
-  { cmd: "karnel voice", desc: "Speech-to-agent via microphone" },
-  { cmd: "karnel open", desc: "Open documentation in browser" },
-  { cmd: "karnel list", desc: "List available tools in modules" },
-  { cmd: "karnel pg", desc: "PostgreSQL database manager" },
-  { cmd: "karnel init", desc: "Initialize projects with templates" },
+  { cmd: "karnel show", desc: "Show documentation for any tool" },
+  { cmd: "karnel supabase", desc: "Manage Supabase CLI workflows" },
+  { cmd: "karnel uninstall", desc: "Remove installed modules" },
+  { cmd: "karnel update", desc: "Update modules or the framework" },
   {
-    cmd: "karnel backup",
-    desc: "Full Termux backup (configs + packages + tools)",
+    cmd: "karnel upgrade",
+    desc: "Upgrade the Karnel framework itself",
   },
+  { cmd: "karnel voice", desc: "Speech-to-agent via microphone" },
   { cmd: "karnel backup --cloud", desc: "Backup + upload via rclone" },
-  { cmd: "karnel restore", desc: "Restore latest backup" },
-  { cmd: "karnel restore --cloud", desc: "Restore via rclone" },
 ];
 
 const templates = [
-  { name: "next", desc: "Next.js com webpack, TypeScript, Tailwind CSS" },
-  { name: "react", desc: "React + Vite com estrutura moderna" },
-  { name: "nest", desc: "NestJS com TypeORM e autenticação" },
+  { name: "next", desc: "Next.js with webpack, TypeScript, Tailwind CSS" },
+  { name: "react", desc: "React + Vite with modern structure" },
+  { name: "nest", desc: "NestJS with TypeORM and authentication" },
   {
     name: "express",
-    desc: "Express API com TypeScript + TypeORM + migrations",
+    desc: "Express API with TypeScript + TypeORM + migrations",
   },
-  { name: "python", desc: "FastAPI com SQLModel/SQLAlchemy" },
-  { name: "go", desc: "Go com Gin ou Fiber" },
-  { name: "rust", desc: "Rust com Axum ou Actix Web" },
+  { name: "python", desc: "FastAPI with SQLModel/SQLAlchemy" },
+  { name: "go", desc: "Go with Gin or Fiber" },
+  { name: "rust", desc: "Rust with Axum or Actix Web" },
 ];
 
 export default function KarnelDocs() {
@@ -147,11 +178,14 @@ export default function KarnelDocs() {
             <h3 className="font-bold font-mono mb-4">Quick Install</h3>
             <div className="space-y-3">
               <CodeBlock
-                code={`bash -c "$(curl -fsSL https://raw.githubusercontent.com/israelmarques1024-dotcom/karnel-termux/main/install.sh)"`}
+                code={`curl -fLO https://github.com/Korv-LabsOFC/karnel-termux/releases/download/v4.18.8/karnel-termux-install.sh
+curl -fLO https://github.com/Korv-LabsOFC/karnel-termux/releases/download/v4.18.8/karnel-termux-install.sh.sha256
+sha256sum -c karnel-termux-install.sh.sha256
+bash karnel-termux-install.sh --ref v4.18.8`}
                 language="bash"
                 title="quick install"
               />
-              <p className="text-center text-xs text-muted-foreground">ou</p>
+              <p className="text-center text-xs text-muted-foreground">or</p>
               <CodeBlock
                 code={`npm install -g karnel-termux`}
                 language="bash"
@@ -185,9 +219,7 @@ export default function KarnelDocs() {
 
         <AnimatedSection delay={900}>
           <h2 className="text-2xl font-bold font-mono mb-6">Main Commands</h2>
-          <p className="text-muted-foreground mb-8">
-            Click any command to see full documentation
-          </p>
+          <p className="text-muted-foreground mb-8">Command reference</p>
         </AnimatedSection>
 
         <AnimatedSection delay={950}>
@@ -220,14 +252,33 @@ export default function KarnelDocs() {
           </h2>
         </AnimatedSection>
 
+        <AnimatedSection delay={1050}>
+          <div className="card-hover bg-card border border-border rounded-lg p-6 mb-12">
+            <h3 className="font-bold font-mono mb-2">Non-interactive mode</h3>
+            <p className="text-muted-foreground mb-4">
+              Add <code className="text-accent">--auto</code> before or after a
+              command to accept supported confirmations and recommended
+              selections. Required values, legal opt-ins, and unsafe actions are
+              never assumed.
+            </p>
+            <CodeBlock
+              code={`karnel --auto install editor --code-server
+karnel doctor termux --fix --auto
+karnel --auto update karnel`}
+              language="bash"
+              title="terminal"
+            />
+          </div>
+        </AnimatedSection>
+
         {[
           {
             title: "karnel backup",
-             desc: "Full Termux backup — saves configs, installed packages, and Karnel tools to an archive. Optional upload through the configured rclone remote.",
-             code: `karnel backup                    # Local backup (configs + packages + tools)\nkarnel backup --cloud           # Backup + upload via rclone\nkarnel restore                  # Restore latest backup\nkarnel restore --cloud          # Restore via rclone`,
+            desc: "Archives selected Termux configuration, package selections, and Karnel tool metadata. It is not a full device snapshot and does not archive installed Karnel tool files. Optional upload uses the configured rclone remote.",
+            code: `karnel backup                    # Local backup (configs + packages + tools)\nkarnel backup --cloud           # Backup + upload via rclone\nkarnel restore                  # Restore latest backup\nkarnel restore --cloud          # Restore via rclone`,
             extra: {
               label: "Backup includes:",
-              code: "• Full package list (dpkg)\n• Karnel tools manifest\n• Shell configs (.bashrc, .zshrc, .profile)\n• Termux settings (fonts, colors)\n• SSH keys\n• App configs (~/.config)\n• APT repositories",
+              code: "• Package selections (dpkg list)\n• Karnel tools manifest (not installed tool files)\n• Shell configs (.bashrc, .zshrc, .profile)\n• Termux settings (fonts, colors)\n• SSH public keys and config (private keys are not archived)\n• App configs (~/.config)\n• APT repositories",
             },
           },
           {
@@ -241,19 +292,19 @@ export default function KarnelDocs() {
           },
           {
             title: "karnel voice",
-             desc: "Capture voice from microphone, review in $EDITOR (nano by default), and trigger any AI agent. Supports 15 agents, language selection, raw mode, and auto-clipboard.",
-             code: `karnel voice                     # Show help\nkarnel voice opencode             # Capture → $EDITOR → opencode run\nkarnel voice text                 # Capture → $EDITOR → stdout\nkarnel voice '!'                  # Shortcut for "text"\nkarnel voice claude-code --lang en-US  # English → claude\nkarnel voice opencode --raw       # Direct capture, no editing`,
+            desc: "Capture voice from microphone, review in $EDITOR (nano by default), and trigger any AI agent. Supports 14 agents plus text mode, language selection, raw mode, and auto-clipboard.",
+            code: `karnel voice                     # Show help\nkarnel voice opencode             # Capture → $EDITOR → opencode run\nkarnel voice text                 # Capture → $EDITOR → stdout\nkarnel voice '!'                  # Shortcut for "text"\nkarnel voice claude-code --lang en-US  # English → claude\nkarnel voice opencode --raw       # Direct capture, no editing`,
           },
           {
             title: "karnel open",
-            desc: "Open official documentation in browser.",
-            code: `karnel open                     # Show help\nkarnel open <target>            # Open official docs in browser\nkarnel open karnel                # Opens https://karneltermux.vercel.app`,
+            desc: "Open an official documentation URL when Termux can handle it; otherwise print the URL in the terminal.",
+            code: `karnel open                     # Show help\nkarnel open <target>            # Open or print a documentation URL\nkarnel open karnel              # Opens https://karneltermux.vercel.app/`,
             extra: { label: null, code: null },
           },
           {
             title: "karnel pg",
             desc: "PostgreSQL database manager.",
-            code: `karnel pg                       # Show help\nkarnel pg start                 # Start server\nkarnel pg stop                  # Stop server\nkarnel pg restart               # Restart server\nkarnel pg status                # Check status\nkarnel pg init                  # Initialize database\nkarnel pg create <name>         # Create database\nkarnel pg drop <name>           # Drop database\nkarnel pg list                  # List databases\nkarnel pg shell                 # Open psql console`,
+            code: `karnel pg                       # Show help\nkarnel pg start                 # Start server\nkarnel pg stop                  # Stop server\nkarnel pg restart               # Restart server\nkarnel pg status                # Check status\nkarnel pg init                  # Initialize database\nkarnel pg create <name>         # Create database\nkarnel pg drop <name>           # Drop database\nkarnel pg backup [name]         # Create a compressed backup\nkarnel pg restore [name] [file] # Restore a backup\nkarnel pg list-backups          # List available backups\nkarnel pg schedule              # Schedule automatic backups\nkarnel pg list                  # List databases\nkarnel pg shell                 # Open psql console`,
           },
           {
             title: "karnel init",
@@ -316,12 +367,12 @@ export default function KarnelDocs() {
               boundary, provider privacy, persistent data locations, and
               complete command reference.
             </p>
-            <a
+            <Link
               href={ROUTES.osint}
               className="group inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/25 transition-all duration-300 hover:scale-105 hover:shadow-xl active:scale-95"
             >
               View Robin Documentation
-            </a>
+            </Link>
           </div>
         </AnimatedSection>
 
@@ -331,14 +382,15 @@ export default function KarnelDocs() {
               Backup Documentation
             </h3>
             <p className="text-muted-foreground mb-6">
-              Learn how to save and restore your entire Termux.
+              Learn which configuration and metadata are archived and what a
+              restore does not recreate.
             </p>
-            <a
+            <Link
               href={ROUTES.backup}
               className="group inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/25 transition-all duration-300 hover:scale-105 hover:shadow-xl active:scale-95"
             >
               View Backup Documentation
-            </a>
+            </Link>
           </div>
         </AnimatedSection>
 
@@ -352,7 +404,7 @@ export default function KarnelDocs() {
               docs and examples.
             </p>
             <a
-              href="https://github.com/israelmarques1024-dotcom/karnel-termux"
+              href="https://github.com/Korv-LabsOFC/karnel-termux"
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/25 transition-all duration-300 hover:scale-105 hover:shadow-xl active:scale-95"
