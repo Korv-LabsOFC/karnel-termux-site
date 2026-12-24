@@ -2,6 +2,18 @@
 
 First off, thank you for considering contributing to this project! It's people like you that make the open-source community such an amazing place to learn, inspire, and create.
 
+## Local Setup and Validation
+
+Use Node.js 24 and pnpm 10.15.1 to match the versions pinned by this repository. After installing dependencies, run the checks used by CI:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm check
+pnpm format:check
+```
+
+`pnpm check` runs TypeScript validation, unit tests, and a production build. If you change the generated CLI catalog, point `KARNEL_REPO_DIR` at a local `karnel-termux` checkout matching the release pinned in `.github/workflows/ci.yml`, then run `pnpm catalog:check`.
+
 ## How Can I Contribute?
 
 ### Reporting Bugs
