@@ -1,6 +1,12 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useLocation } from "wouter";
-import { searchTools, type SearchEntry } from "@/lib/search";
+import {
+  getActiveSearchOptionId,
+  getSearchOptionId,
+  getSearchResultKey,
+  searchTools,
+  type SearchEntry,
+} from "@/lib/search";
 
 interface SearchModalProps {
   open: boolean;
@@ -113,6 +119,14 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
           <input
             ref={inputRef}
             aria-label="Search tools and categories"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-controls={results.length > 0 ? "search-results" : undefined}
+            aria-expanded={results.length > 0}
+            aria-activedescendant={getActiveSearchOptionId(
+              results,
+              selectedIndex
+            )}
             className="flex-1 bg-transparent py-4 text-base outline-none placeholder:text-muted-foreground"
             placeholder="Search tools, categories..."
             value={query}
@@ -133,12 +147,15 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
         )}
         {results.length > 0 && (
           <ul
+            id="search-results"
+            role="listbox"
             className="max-h-80 overflow-y-auto p-2"
             aria-label="Search results"
           >
             {results.map((entry, i) => (
               <SearchItem
-                key={entry.flag}
+                key={getSearchResultKey(entry)}
+                id={getSearchOptionId(i)}
                 entry={entry}
                 selected={i === selectedIndex}
                 onSelect={() => {
@@ -155,34 +172,37 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
 }
 
 function SearchItem({
+  id,
   entry,
   selected,
   onSelect,
 }: {
+  id: string;
   entry: SearchEntry;
   selected: boolean;
   onSelect: () => void;
 }) {
   return (
-    <li>
-      <button
-        type="button"
-        className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-          selected ? "bg-accent text-accent-foreground" : "hover:bg-accent/50"
-        }`}
-        onClick={onSelect}
-      >
-        <span className="flex-1 truncate">
-          <span className="font-medium">{entry.name}</span>
-          <span className="ml-2 text-muted-foreground">{entry.desc}</span>
-        </span>
-        <span className="shrink-0 rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">
-          {entry.category}
-        </span>
-        <code className="hidden shrink-0 text-xs text-muted-foreground sm:inline-block">
-          {entry.flag}
-        </code>
-      </button>
+    <li
+      id={id}
+      role="option"
+      aria-selected={selected}
+      className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm ${
+        selected ? "bg-accent text-accent-foreground" : "hover:bg-accent/50"
+      }`}
+      onMouseDown={event => event.preventDefault()}
+      onClick={onSelect}
+    >
+      <span className="flex-1 truncate">
+        <span className="font-medium">{entry.name}</span>
+        <span className="ml-2 text-muted-foreground">{entry.desc}</span>
+      </span>
+      <span className="shrink-0 rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+        {entry.category}
+      </span>
+      <code className="hidden shrink-0 text-xs text-muted-foreground sm:inline-block">
+        {entry.flag}
+      </code>
     </li>
   );
 }

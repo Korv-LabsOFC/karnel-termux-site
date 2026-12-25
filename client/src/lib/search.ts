@@ -25,6 +25,23 @@ export interface SearchEntry {
   keywords: string;
 }
 
+export function getSearchResultKey(
+  entry: Pick<SearchEntry, "category" | "flag">
+): string {
+  return `${entry.category}:${entry.flag}`;
+}
+
+export function getSearchOptionId(index: number): string {
+  return `search-result-${index}`;
+}
+
+export function getActiveSearchOptionId(
+  results: readonly SearchEntry[],
+  selectedIndex: number
+): string | undefined {
+  return results[selectedIndex] ? getSearchOptionId(selectedIndex) : undefined;
+}
+
 const CATEGORY_ROUTES: Record<string, string> = {
   AI: "/karnel/ai",
   Dev: "/karnel/dev",

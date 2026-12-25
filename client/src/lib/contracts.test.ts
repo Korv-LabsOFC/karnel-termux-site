@@ -21,6 +21,13 @@ import {
   SECURITY_TOOLS,
 } from "@/data/catalog";
 import { DOCUMENTATION_NAV, ROUTES, ROUTE_PATHS } from "@/lib/routes";
+import {
+  getActiveSearchOptionId,
+  getSearchOptionId,
+  getSearchResultKey,
+  searchIndex,
+  searchTools,
+} from "@/lib/search";
 
 describe("site contracts", () => {
   it("keeps every documentation navigation entry routable", () => {
@@ -87,6 +94,28 @@ describe("site contracts", () => {
     ]) {
       expect(new Set(tools.map(tool => tool.flag)).size).toBe(tools.length);
     }
+  });
+
+  it("keeps search result keys unique across categories", () => {
+    const vercelResults = searchTools("vercel").filter(
+      entry => entry.flag === "--vercel"
+    );
+    const keys = searchIndex.map(getSearchResultKey);
+
+    expect(vercelResults.map(entry => entry.category)).toEqual([
+      "Deploy",
+      "NPM",
+    ]);
+    expect(new Set(keys).size).toBe(searchIndex.length);
+    expect(new Set(vercelResults.map(getSearchResultKey)).size).toBe(2);
+  });
+
+  it("exposes only a valid active search option", () => {
+    const results = searchTools("vercel");
+
+    expect(getActiveSearchOptionId(results, 1)).toBe(getSearchOptionId(1));
+    expect(getActiveSearchOptionId(results, -1)).toBeUndefined();
+    expect(getActiveSearchOptionId(results, results.length)).toBeUndefined();
   });
 
   it("does not overwrite the catalog when a source registry is unavailable", () => {
