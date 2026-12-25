@@ -1,6 +1,10 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useLocation } from "wouter";
-import { searchTools, type SearchEntry } from "@/lib/search";
+import {
+  getSearchResultKey,
+  searchTools,
+  type SearchEntry,
+} from "@/lib/search";
 
 interface SearchModalProps {
   open: boolean;
@@ -138,7 +142,7 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
           >
             {results.map((entry, i) => (
               <SearchItem
-                key={entry.flag}
+                key={getSearchResultKey(entry)}
                 entry={entry}
                 selected={i === selectedIndex}
                 onSelect={() => {

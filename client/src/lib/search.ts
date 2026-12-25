@@ -25,6 +25,12 @@ export interface SearchEntry {
   keywords: string;
 }
 
+export function getSearchResultKey(
+  entry: Pick<SearchEntry, "category" | "flag">
+): string {
+  return `${entry.category}:${entry.flag}`;
+}
+
 const CATEGORY_ROUTES: Record<string, string> = {
   AI: "/karnel/ai",
   Dev: "/karnel/dev",
