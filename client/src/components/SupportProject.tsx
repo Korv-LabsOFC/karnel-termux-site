@@ -1,5 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import QRCode from "qrcode";
+import { copyTextToClipboard } from "@/lib/clipboard";
 
 const PIX_COPY_AND_PASTE =
   "00020126580014br.gov.bcb.pix0136037f07bd-a326-42b6-a5a3-f29b36e703db5204000053039865802BR5928KARNEL TERMUX/ISRAEL MARQUES6009SAO PAULO62100506DOACAO6304E111";
@@ -9,22 +10,8 @@ const PIX_EMV = PIX_COPY_AND_PASTE;
 // ===== Clipboard =====
 async function copy(text: string): Promise<boolean> {
   try {
-    await navigator.clipboard.writeText(text);
+    await copyTextToClipboard(text);
     return true;
-  } catch {
-    /**/
-  }
-  try {
-    const el = document.createElement("textarea");
-    el.value = text;
-    el.style.cssText =
-      "position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0";
-    document.body.appendChild(el);
-    el.focus();
-    el.select();
-    const ok = document.execCommand("copy");
-    document.body.removeChild(el);
-    return ok;
   } catch {
     return false;
   }
