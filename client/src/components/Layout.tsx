@@ -3,12 +3,14 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X, Search } from "lucide-react";
 import { DOCUMENTATION_NAV, ROUTES } from "@/lib/routes";
 import SearchModal from "@/components/SearchModal";
+import { focusMainContentOnRouteChange } from "@/hooks/focusMainContent";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [location, navigate] = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
+  const previousLocationRef = useRef(location);
   const sidebarRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -24,8 +26,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    const previousLocation = previousLocationRef.current;
+    previousLocationRef.current = location;
     mainRef.current?.scrollTo({ top: 0, left: 0, behavior: "auto" });
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    focusMainContentOnRouteChange(previousLocation, location, mainRef.current);
     setSidebarOpen(false);
   }, [location]);
 
