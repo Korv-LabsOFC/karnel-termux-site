@@ -6,48 +6,135 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "alias": ["karneltermux.vercel.app"],
   "rewrites": [
-    { "source": "/termux", "destination": "/index.html" },
-    { "source": "/termux/api", "destination": "/index.html" },
-    { "source": "/terms", "destination": "/index.html" },
-    { "source": "/404", "destination": "/index.html" },
-    { "source": "/karnel", "destination": "/index.html" },
-    { "source": "/karnel/ai", "destination": "/index.html" },
-    { "source": "/karnel/osint", "destination": "/index.html" },
-    { "source": "/karnel/editor", "destination": "/index.html" },
-    { "source": "/karnel/deploy", "destination": "/index.html" },
-    { "source": "/karnel/supabase", "destination": "/index.html" },
-    { "source": "/karnel/doctor", "destination": "/index.html" },
-    { "source": "/karnel/show", "destination": "/index.html" },
-    { "source": "/karnel/linux", "destination": "/index.html" },
-    { "source": "/karnel/brain", "destination": "/index.html" },
-    { "source": "/karnel/voice", "destination": "/index.html" },
-    { "source": "/karnel/pg", "destination": "/index.html" },
-    { "source": "/karnel/init", "destination": "/index.html" },
-    { "source": "/karnel/env", "destination": "/index.html" },
-    { "source": "/karnel/lang", "destination": "/index.html" },
-    { "source": "/karnel/db", "destination": "/index.html" },
-    { "source": "/karnel/dev", "destination": "/index.html" },
-    { "source": "/karnel/npm", "destination": "/index.html" },
-    { "source": "/karnel/shell", "destination": "/index.html" },
-    { "source": "/karnel/ui", "destination": "/index.html" },
-    { "source": "/karnel/auto", "destination": "/index.html" },
-    { "source": "/karnel/games", "destination": "/index.html" },
-    { "source": "/karnel/network", "destination": "/index.html" },
-    { "source": "/karnel/utils", "destination": "/index.html" },
-    { "source": "/karnel/cleanup", "destination": "/index.html" },
-    { "source": "/karnel/backup", "destination": "/index.html" },
-    { "source": "/karnel/plugin", "destination": "/index.html" },
-    { "source": "/karnel/security", "destination": "/index.html" },
-    { "source": "/karnel/ia", "destination": "/index.html" },
-    { "source": "/karnel/search", "destination": "/index.html" },
-    { "source": "/karnel/status", "destination": "/index.html" },
-    { "source": "/karnel/stats", "destination": "/index.html" },
-    { "source": "/karnel/update", "destination": "/index.html" },
-    { "source": "/karnel/upgrade", "destination": "/index.html" },
-    { "source": "/karnel/list", "destination": "/index.html" },
-    { "source": "/karnel/start", "destination": "/index.html" },
-    { "source": "/karnel/supabase-cmd", "destination": "/index.html" },
-    { "source": "/karnel/changelog", "destination": "/index.html" }
+    { "source": "/termux", "destination": "/route-pages/termux.html" },
+    { "source": "/termux/api", "destination": "/route-pages/termux/api.html" },
+    { "source": "/terms", "destination": "/route-pages/terms.html" },
+    { "source": "/404", "destination": "/route-pages/404.html" },
+    { "source": "/karnel", "destination": "/route-pages/karnel.html" },
+    { "source": "/karnel/ai", "destination": "/route-pages/karnel/ai.html" },
+    {
+      "source": "/karnel/osint",
+      "destination": "/route-pages/karnel/osint.html"
+    },
+    {
+      "source": "/karnel/editor",
+      "destination": "/route-pages/karnel/editor.html"
+    },
+    {
+      "source": "/karnel/deploy",
+      "destination": "/route-pages/karnel/deploy.html"
+    },
+    {
+      "source": "/karnel/supabase",
+      "destination": "/route-pages/karnel/supabase.html"
+    },
+    {
+      "source": "/karnel/doctor",
+      "destination": "/route-pages/karnel/doctor.html"
+    },
+    {
+      "source": "/karnel/show",
+      "destination": "/route-pages/karnel/show.html"
+    },
+    {
+      "source": "/karnel/linux",
+      "destination": "/route-pages/karnel/linux.html"
+    },
+    {
+      "source": "/karnel/brain",
+      "destination": "/route-pages/karnel/brain.html"
+    },
+    {
+      "source": "/karnel/voice",
+      "destination": "/route-pages/karnel/voice.html"
+    },
+    { "source": "/karnel/pg", "destination": "/route-pages/karnel/pg.html" },
+    {
+      "source": "/karnel/init",
+      "destination": "/route-pages/karnel/init.html"
+    },
+    { "source": "/karnel/env", "destination": "/route-pages/karnel/env.html" },
+    {
+      "source": "/karnel/lang",
+      "destination": "/route-pages/karnel/lang.html"
+    },
+    { "source": "/karnel/db", "destination": "/route-pages/karnel/db.html" },
+    { "source": "/karnel/dev", "destination": "/route-pages/karnel/dev.html" },
+    { "source": "/karnel/npm", "destination": "/route-pages/karnel/npm.html" },
+    {
+      "source": "/karnel/shell",
+      "destination": "/route-pages/karnel/shell.html"
+    },
+    { "source": "/karnel/ui", "destination": "/route-pages/karnel/ui.html" },
+    {
+      "source": "/karnel/auto",
+      "destination": "/route-pages/karnel/auto.html"
+    },
+    {
+      "source": "/karnel/games",
+      "destination": "/route-pages/karnel/games.html"
+    },
+    {
+      "source": "/karnel/network",
+      "destination": "/route-pages/karnel/network.html"
+    },
+    {
+      "source": "/karnel/utils",
+      "destination": "/route-pages/karnel/utils.html"
+    },
+    {
+      "source": "/karnel/cleanup",
+      "destination": "/route-pages/karnel/cleanup.html"
+    },
+    {
+      "source": "/karnel/backup",
+      "destination": "/route-pages/karnel/backup.html"
+    },
+    {
+      "source": "/karnel/plugin",
+      "destination": "/route-pages/karnel/plugin.html"
+    },
+    {
+      "source": "/karnel/security",
+      "destination": "/route-pages/karnel/security.html"
+    },
+    { "source": "/karnel/ia", "destination": "/route-pages/karnel/ia.html" },
+    {
+      "source": "/karnel/search",
+      "destination": "/route-pages/karnel/search.html"
+    },
+    {
+      "source": "/karnel/status",
+      "destination": "/route-pages/karnel/status.html"
+    },
+    {
+      "source": "/karnel/stats",
+      "destination": "/route-pages/karnel/stats.html"
+    },
+    {
+      "source": "/karnel/update",
+      "destination": "/route-pages/karnel/update.html"
+    },
+    {
+      "source": "/karnel/upgrade",
+      "destination": "/route-pages/karnel/upgrade.html"
+    },
+    {
+      "source": "/karnel/list",
+      "destination": "/route-pages/karnel/list.html"
+    },
+    {
+      "source": "/karnel/start",
+      "destination": "/route-pages/karnel/start.html"
+    },
+    {
+      "source": "/karnel/supabase-cmd",
+      "destination": "/route-pages/karnel/supabase-cmd.html"
+    },
+    {
+      "source": "/karnel/changelog",
+      "destination": "/route-pages/karnel/changelog.html"
+    }
   ],
   "headers": [
     {
