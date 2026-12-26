@@ -152,6 +152,8 @@ describe("site contracts", () => {
     expect(notFoundPage).toContain(
       "<title>Page not found | Karnel Termux</title>"
     );
+    expect(notFoundPage).toContain("<h1>Page Not Found</h1>");
+    expect(notFoundPage).not.toContain("<h2");
     expect(notFoundPage).toContain('<a href="/">Go Home</a>');
     expect(notFoundPage).not.toContain("<script");
 
