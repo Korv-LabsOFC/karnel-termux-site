@@ -4,6 +4,7 @@ import { Menu, X, Search } from "lucide-react";
 import { DOCUMENTATION_NAV, ROUTES } from "@/lib/routes";
 import SearchModal from "@/components/SearchModal";
 import { focusMainContentOnRouteChange } from "@/hooks/focusMainContent";
+import { watchForDesktopNavigationClose } from "@/hooks/mobileNavigation";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [location, navigate] = useLocation();
@@ -36,6 +37,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!sidebarOpen) return;
+    let restoreFocusOnClose = true;
+    const desktopMediaQuery = window.matchMedia("(min-width: 64rem)");
+    const stopWatchingBreakpoint = watchForDesktopNavigationClose(
+      desktopMediaQuery,
+      () => {
+        restoreFocusOnClose = false;
+        setSidebarOpen(false);
+      }
+    );
+    if (desktopMediaQuery.matches) return stopWatchingBreakpoint;
+
     const previousFocus = document.activeElement as HTMLElement | null;
     const sidebar = sidebarRef.current;
     const focusable = sidebar?.querySelectorAll<HTMLElement>(
@@ -63,8 +75,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     };
     document.addEventListener("keydown", onKeyDown);
     return () => {
+      stopWatchingBreakpoint();
       document.removeEventListener("keydown", onKeyDown);
-      if (sidebar?.contains(document.activeElement)) {
+      if (restoreFocusOnClose && sidebar?.contains(document.activeElement)) {
         previousFocus?.focus();
       }
     };
