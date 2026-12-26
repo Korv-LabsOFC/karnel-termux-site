@@ -67,6 +67,7 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
         e.preventDefault();
         setSelectedIndex(i => Math.max(i - 1, 0));
       } else if (e.key === "Enter" && results[selectedIndex]) {
+        e.preventDefault();
         navigate(results[selectedIndex].route);
         onClose();
       } else if (e.key === "Escape") {
