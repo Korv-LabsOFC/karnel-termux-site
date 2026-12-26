@@ -4,6 +4,7 @@ import { Menu, X, Search } from "lucide-react";
 import { DOCUMENTATION_NAV, ROUTES } from "@/lib/routes";
 import SearchModal from "@/components/SearchModal";
 import { watchForDesktopNavigationClose } from "@/hooks/mobileNavigation";
+import { scheduleSupportScroll } from "@/hooks/supportScroll";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [location, navigate] = useLocation();
@@ -12,6 +13,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const mainRef = useRef<HTMLElement>(null);
   const sidebarRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const cancelSupportScrollRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -28,7 +30,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     mainRef.current?.scrollTo({ top: 0, left: 0, behavior: "auto" });
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     setSidebarOpen(false);
+    if (location !== ROUTES.home) {
+      cancelSupportScrollRef.current?.();
+      cancelSupportScrollRef.current = null;
+    }
   }, [location]);
+
+  useEffect(() => () => cancelSupportScrollRef.current?.(), []);
 
   useEffect(() => {
     if (!sidebarOpen) return;
@@ -79,23 +87,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   }, [sidebarOpen]);
 
   const scrollToSupport = () => {
+    cancelSupportScrollRef.current?.();
+    cancelSupportScrollRef.current = null;
     if (location !== ROUTES.home) {
       navigate(ROUTES.home);
-      setTimeout(() => {
-        const el = document.getElementById("support-project");
-        if (!el) {
-          const observer = new MutationObserver(() => {
-            const target = document.getElementById("support-project");
-            if (target) {
-              target.scrollIntoView({ behavior: "smooth" });
-              observer.disconnect();
-            }
-          });
-          observer.observe(document.body, { childList: true, subtree: true });
-        } else {
-          el.scrollIntoView({ behavior: "smooth" });
-        }
-      }, 100);
+      cancelSupportScrollRef.current = scheduleSupportScroll();
     } else {
       document
         .getElementById("support-project")

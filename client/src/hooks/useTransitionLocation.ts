@@ -1,5 +1,8 @@
 import { useEffect, useCallback, useSyncExternalStore } from "react";
-import { transitionControllerRef } from "./transitionController";
+import {
+  NAVIGATION_EVENT,
+  transitionControllerRef,
+} from "./transitionController";
 
 const getLocationPath = () =>
   typeof window !== "undefined" ? window.location.pathname : "/";
@@ -28,6 +31,9 @@ export default function useTransitionLocation(): [
   const location = useSyncExternalStore(subscribe, getSnapshot);
 
   const navigate = useCallback((to: string) => {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(NAVIGATION_EVENT));
+    }
     if (to === currentLocation) return;
     const version = ++navigationVersion;
 
