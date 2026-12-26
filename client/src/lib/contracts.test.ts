@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { APP_ROUTE_PATHS } from "@/App";
 import {
   AI_TOOLS,
@@ -127,13 +128,17 @@ describe("site contracts", () => {
       readFileSync(resolve(root, "vercel.json"), "utf8")
     ) as { rewrites: { source: string; destination: string }[] };
     const rewritten = new Set(vercel.rewrites.map(r => r.source));
+    const destinations = new Map(
+      vercel.rewrites.map(({ source, destination }) => [source, destination])
+    );
     // Every route except home must survive a direct hit / refresh on Vercel.
     for (const path of ROUTE_PATHS) {
-      if (path !== ROUTES.home) expect(rewritten.has(path)).toBe(true);
+      if (path !== ROUTES.home) {
+        expect(rewritten.has(path)).toBe(true);
+        expect(destinations.get(path)).toBe(`/route-pages${path}.html`);
+      }
     }
-    expect(vercel.rewrites.every(r => r.destination === "/index.html")).toBe(
-      true
-    );
+    expect(new Set(destinations.values()).size).toBe(vercel.rewrites.length);
 
     const sitemap = readFileSync(
       resolve(root, "client/public/sitemap.xml"),
@@ -145,5 +150,44 @@ describe("site contracts", () => {
         `https://karneltermux.vercel.app${path === ROUTES.home ? "/" : path}</loc>`
       );
     }
+  });
+
+  it("generates route-specific canonical and Open Graph URLs", () => {
+    const root = process.cwd();
+    const script = resolve(root, "scripts/generate-route-pages.mjs");
+    const outputDir = mkdtempSync(join(tmpdir(), "karnel-route-pages-"));
+    const template = [
+      "<!doctype html>",
+      '<link rel="canonical" data-href="/tracking" href="https://karneltermux.vercel.app/" />',
+      '<meta property="og:url" data-content="/tracking" content="https://karneltermux.vercel.app" />',
+      '<script src="/assets/app.js"></script>',
+    ].join("\n");
+    writeFileSync(join(outputDir, "index.html"), template);
+    let homeHtmlAfterBuild = "";
+    let routeHtml = "";
+
+    try {
+      execFileSync(process.execPath, [script], {
+        env: { ...process.env, ROUTE_HTML_OUTPUT_DIR: outputDir },
+        stdio: "pipe",
+        timeout: 30_000,
+      });
+      homeHtmlAfterBuild = readFileSync(join(outputDir, "index.html"), "utf8");
+      routeHtml = readFileSync(
+        join(outputDir, "route-pages/karnel/ai.html"),
+        "utf8"
+      );
+    } finally {
+      rmSync(outputDir, { recursive: true, force: true });
+    }
+
+    expect(homeHtmlAfterBuild).toBe(template);
+    expect(routeHtml).toContain(
+      '<link rel="canonical" data-href="/tracking" href="https://karneltermux.vercel.app/karnel/ai" />'
+    );
+    expect(routeHtml).toContain(
+      '<meta property="og:url" data-content="/tracking" content="https://karneltermux.vercel.app/karnel/ai" />'
+    );
+    expect(routeHtml).toContain('<script src="/assets/app.js"></script>');
   });
 });
