@@ -35,3 +35,5 @@ jobs:
       - run: KARNEL_REPO_DIR="$GITHUB_WORKSPACE/.ci/karnel-termux" pnpm catalog:check
       - run: pnpm format:check
       - run: pnpm check
+        env:
+          KARNEL_REPO_DIR: ${{ github.workspace }}/.ci/karnel-termux

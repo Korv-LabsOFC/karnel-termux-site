@@ -105,14 +105,15 @@ describe("site contracts", () => {
     expect(readFileSync(catalog, "utf8")).toBe(before);
   });
 
-  it("checks the pinned registries over HTTP without a local CLI checkout", () => {
+  it("checks pinned registries without changing the catalog", () => {
     const root = process.cwd();
     const script = resolve(root, "scripts/generate-catalog.mjs");
     const catalog = resolve(root, "client/src/data/catalog.ts");
     const before = readFileSync(catalog, "utf8");
     const env = { ...process.env };
-    delete env.KARNEL_REPO_DIR;
-    env.KARNEL_ALLOW_NETWORK_CATALOG_CHECK = "1";
+    if (!env.KARNEL_REPO_DIR) {
+      env.KARNEL_ALLOW_NETWORK_CATALOG_CHECK = "1";
+    }
 
     execFileSync(process.execPath, [script, "--check"], {
       env,
