@@ -551,7 +551,7 @@ karnel doctor code --fix /path/to/project`}
             <div className="flex flex-wrap gap-4 text-sm">
               <a
                 className="text-accent hover:underline"
-                href="https://karneltermux.vercel.app/docs"
+                href="https://github.com/Korv-LabsOFC/karnel-termux/blob/main/docs/doctor/index.md"
                 target="_blank"
                 rel="noreferrer"
               >
