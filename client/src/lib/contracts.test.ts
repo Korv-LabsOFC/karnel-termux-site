@@ -152,7 +152,7 @@ describe("site contracts", () => {
     expect(readFileSync(catalog, "utf8")).toBe(before);
   }, 35_000);
 
-  it("keeps Vercel rewrites and sitemap in sync with routes", () => {
+  it("keeps Vercel routes, the custom 404 page, and sitemap in sync", () => {
     const root = process.cwd();
     const vercel = JSON.parse(
       readFileSync(resolve(root, "vercel.json"), "utf8")
@@ -174,6 +174,18 @@ describe("site contracts", () => {
       resolve(root, "client/public/sitemap.xml"),
       "utf8"
     );
+    const notFoundPage = readFileSync(
+      resolve(root, "client/public/404.html"),
+      "utf8"
+    );
+    expect(notFoundPage).toContain(
+      "<title>Page not found | Karnel Termux</title>"
+    );
+    expect(notFoundPage).toContain("<h1>Page Not Found</h1>");
+    expect(notFoundPage).not.toContain("<h2");
+    expect(notFoundPage).toContain('<a href="/">Go Home</a>');
+    expect(notFoundPage).not.toContain("<script");
+
     for (const path of ROUTE_PATHS) {
       if (path === ROUTES.notFound) continue;
       expect(sitemap).toContain(
