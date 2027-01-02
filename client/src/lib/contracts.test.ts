@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { APP_ROUTE_PATHS } from "@/App";
@@ -38,6 +44,35 @@ describe("site contracts", () => {
     );
     expect(registered.has(ROUTES.osint)).toBe(true);
     expect(registered).toEqual(new Set(ROUTE_PATHS));
+  });
+
+  it("keeps statically declared internal links routable", () => {
+    const sourceRoot = resolve(process.cwd(), "client/src");
+    const registered = new Set(ROUTE_PATHS);
+    const sourceFiles = (directory: string): string[] =>
+      readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+        const path = resolve(directory, entry.name);
+        if (entry.isDirectory()) return sourceFiles(path);
+        return entry.name.endsWith(".tsx") && !entry.name.endsWith(".test.tsx")
+          ? [path]
+          : [];
+      });
+    const links = sourceFiles(sourceRoot).flatMap(file => {
+      const hrefAttributes =
+        readFileSync(file, "utf8").match(/\bhref\s*=\s*["']\/[^"'?#]*/g) ?? [];
+      return hrefAttributes.map(href => ({
+        file,
+        href: href.replace(/^\bhref\s*=\s*["']/, ""),
+      }));
+    });
+
+    expect(links.length).toBeGreaterThan(0);
+    for (const { file, href } of links) {
+      expect(
+        registered,
+        `Internal link ${href} in ${file} is missing from ROUTES`
+      ).toContain(href);
+    }
   });
 
   it("keeps navigation paths and labels unique", () => {
