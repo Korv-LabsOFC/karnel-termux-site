@@ -23,13 +23,13 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
-            { name: "router", test: /\/wouter\// },
+            { name: "router", test: /[\\/]wouter[\\/]/ },
             {
               name: "radix",
-              test: /\/@radix-ui\/react-(?:slot|tabs|tooltip)\//,
+              test: /[\\/]@radix-ui[\\/]react-(?:slot|tabs|tooltip)[\\/]/,
             },
-            { name: "icons", test: /\/lucide-react\// },
-            { name: "qrcode", test: /\/qrcode\// },
+            { name: "icons", test: /[\\/]lucide-react[\\/]/ },
+            { name: "qrcode", test: /[\\/]qrcode[\\/]/ },
           ],
         },
       },
