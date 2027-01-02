@@ -19,17 +19,18 @@ export default defineConfig({
     outDir: path.resolve(__dirname, "dist/public"),
     emptyOutDir: true,
     chunkSizeWarningLimit: 700,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          router: ["wouter"],
-          radix: [
-            "@radix-ui/react-slot",
-            "@radix-ui/react-tabs",
-            "@radix-ui/react-tooltip",
+        codeSplitting: {
+          groups: [
+            { name: "router", test: /[\\/]wouter[\\/]/ },
+            {
+              name: "radix",
+              test: /[\\/]@radix-ui[\\/]react-(?:slot|tabs|tooltip)[\\/]/,
+            },
+            { name: "icons", test: /[\\/]lucide-react[\\/]/ },
+            { name: "qrcode", test: /[\\/]qrcode[\\/]/ },
           ],
-          icons: ["lucide-react"],
-          qrcode: ["qrcode"],
         },
       },
     },
